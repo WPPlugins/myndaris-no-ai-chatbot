@@ -1,0 +1,548 @@
+/**
+ * Myndaris Chatbot - frontend.
+ * Colors and sizes come from the settings as CSS variables on .mcb-root.
+ *
+ * Buttons, links and icons are styled through #mcb-root: themes style these
+ * elements too, and the ID keeps the widget as it was set up.
+ */
+
+.mcb-root {
+	--mcb-header-bg: #1f2937;
+	--mcb-header-text: #ffffff;
+	--mcb-panel-bg: #ffffff;
+	--mcb-bot-bubble-bg: #f3f4f6;
+	--mcb-bot-bubble-txt: #111827;
+	--mcb-opt-bg: #1f2937;
+	--mcb-opt-txt: #ffffff;
+	--mcb-opt-hover-bg: #374151;
+	--mcb-launcher-bg: #1f2937;
+	--mcb-launcher-icon: #ffffff;
+	--mcb-radius: 16px;
+	--mcb-font-size: 15px;
+	--mcb-panel-width: 360px;
+	--mcb-panel-height: 520px;
+	--mcb-launcher-size: 60px;
+	--mcb-offset-x: 20px;
+	--mcb-offset-y: 20px;
+
+	/* Space taken by the credit link, height of the WordPress toolbar and of the window. */
+	--mcb-powered-w: 0px;
+	--mcb-powered-h: 0px;
+	--mcb-bar-h: 0px;
+	--mcb-vh: 100vh;
+
+	/* Offsets, limited so that the launcher never leaves the screen. */
+	--mcb-x: min( var( --mcb-offset-x ), calc( 100vw - max( var( --mcb-launcher-size ), var( --mcb-powered-w ) ) - 20px ) );
+	--mcb-y: min( calc( var( --mcb-offset-y ) + var( --mcb-bar-h ) ), calc( var( --mcb-vh ) - var( --mcb-launcher-size ) - var( --mcb-powered-h ) - 8px ) );
+
+	/*
+	 * The panel opens next to the launcher. If the offsets leave it without room,
+	 * it keeps a usable size and moves towards the launcher instead.
+	 */
+	--mcb-panel-gap: calc( var( --mcb-launcher-size ) + var( --mcb-powered-h ) + 14px );
+	--mcb-panel-max-w: calc( 100vw - 40px );
+	--mcb-panel-max-h: max( calc( var( --mcb-vh ) - var( --mcb-y ) - var( --mcb-panel-gap ) - 12px ), min( 360px, calc( var( --mcb-vh ) - 24px ) ) );
+	--mcb-panel-x: min( 0px, calc( 100vw - var( --mcb-x ) - min( var( --mcb-panel-width ), var( --mcb-panel-max-w ) ) - 20px ) );
+	--mcb-panel-y: min( var( --mcb-panel-gap ), calc( var( --mcb-vh ) - var( --mcb-y ) - min( var( --mcb-panel-height ), var( --mcb-panel-max-h ) ) - 12px ) );
+
+	position: fixed;
+	z-index: 99990;
+	/* A theme that animates everything must not slow down its change of place. */
+	transition: none;
+	box-sizing: border-box;
+	display: grid;
+	font-size: var( --mcb-font-size );
+	line-height: 1.45;
+	text-align: start;
+}
+
+@supports ( height: 100dvh ) {
+	.mcb-root {
+		--mcb-vh: 100dvh;
+	}
+}
+
+/* The open chat goes above everything else. The closed button does not: it must not cover popups or notices. */
+.mcb-root.mcb-is-open {
+	z-index: 2147483000;
+}
+
+.mcb-root.mcb-has-credit {
+	--mcb-powered-w: 140px;
+	--mcb-powered-h: 22px;
+}
+
+.mcb-root *,
+.mcb-root *::before,
+.mcb-root *::after {
+	box-sizing: border-box;
+}
+
+/* Elements hidden by the script stay hidden even if the theme styles buttons. */
+.mcb-root [hidden] {
+	display: none !important;
+}
+
+/* Positions (allowlist). The offset keeps it away from other floating widgets. */
+.mcb-pos-bottom-right {
+	right: var( --mcb-x );
+	bottom: var( --mcb-y );
+}
+
+.mcb-pos-bottom-left {
+	left: var( --mcb-x );
+	bottom: var( --mcb-y );
+}
+
+.mcb-pos-top-right {
+	right: var( --mcb-x );
+	top: var( --mcb-y );
+}
+
+.mcb-pos-top-left {
+	left: var( --mcb-x );
+	top: var( --mcb-y );
+}
+
+.mcb-root.mcb-pos-top-right,
+.mcb-root.mcb-pos-top-left {
+	--mcb-bar-h: var( --wp-admin--admin-bar--height, 0px );
+}
+
+/* Launcher and credit alignment depending on the side (also in RTL languages). */
+.mcb-pos-bottom-right,
+.mcb-pos-top-right {
+	justify-items: right;
+}
+
+.mcb-pos-bottom-left,
+.mcb-pos-top-left {
+	justify-items: left;
+}
+
+/* Common base of the buttons and links, whatever the theme does with them. */
+#mcb-root .mcb-launcher,
+#mcb-root .mcb-header-close,
+#mcb-root .mcb-option-btn,
+#mcb-root .mcb-link-btn,
+#mcb-root .mcb-control-btn,
+#mcb-root .mcb-powered a {
+	-webkit-appearance: none;
+	appearance: none;
+	float: none;
+	width: auto;
+	min-width: 0;
+	max-width: none;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: normal;
+	text-align: start;
+	text-decoration: none;
+	text-shadow: none;
+	text-transform: none;
+	white-space: normal;
+	transform: none;
+	transition: none;
+	cursor: pointer;
+}
+
+/* Icons */
+#mcb-root .mcb-symbol,
+#mcb-root .mcb-close-icon {
+	display: block;
+	width: var( --mcb-icon, 26px );
+	height: var( --mcb-icon, 26px );
+	max-width: none;
+	color: inherit;
+}
+
+#mcb-root .mcb-symbol path,
+#mcb-root .mcb-close-icon path {
+	fill: none;
+	stroke: currentColor;
+}
+
+/* Launcher */
+#mcb-root .mcb-launcher {
+	--mcb-icon: calc( var( --mcb-launcher-size ) * 0.43 );
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var( --mcb-launcher-size );
+	height: var( --mcb-launcher-size );
+	padding: 0;
+	border-radius: 50%;
+	background: var( --mcb-launcher-bg );
+	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.25 );
+	color: var( --mcb-launcher-icon );
+	line-height: 1;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#mcb-root .mcb-launcher:hover {
+	transform: scale( 1.06 );
+}
+
+/* Ring drawn inside the button: visible on any page background. */
+#mcb-root .mcb-launcher:focus-visible {
+	outline: 2px solid var( --mcb-launcher-icon );
+	outline-offset: -6px;
+}
+
+.mcb-launcher-open,
+.mcb-launcher-close {
+	display: inline-flex;
+}
+
+/* Optional credit link (only printed when the site owner enables it). */
+.mcb-powered {
+	height: 18px;
+	margin-top: 4px;
+	display: flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.mcb-pos-top-right .mcb-powered,
+.mcb-pos-top-left .mcb-powered {
+	order: -1;
+	margin-top: 0;
+	margin-bottom: 4px;
+}
+
+#mcb-root .mcb-powered a {
+	display: inline-block;
+	padding: 3px 7px;
+	border-radius: 9px;
+	background: var( --mcb-panel-bg );
+	box-shadow: 0 1px 4px rgba( 0, 0, 0, 0.18 );
+	color: var( --mcb-bot-bubble-txt );
+	font-size: 11px;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+
+#mcb-root .mcb-powered a:hover,
+#mcb-root .mcb-powered a:focus-visible {
+	text-decoration: underline;
+}
+
+#mcb-root .mcb-powered a:focus-visible {
+	outline: 2px solid var( --mcb-launcher-bg );
+	outline-offset: 2px;
+}
+
+/* Panel: hidden (only the launcher is visible) until the visitor opens it. */
+.mcb-panel {
+	position: absolute;
+	z-index: 1;
+	width: var( --mcb-panel-width );
+	max-width: var( --mcb-panel-max-w );
+	height: var( --mcb-panel-height );
+	max-height: var( --mcb-panel-max-h );
+	background: var( --mcb-panel-bg );
+	border-radius: var( --mcb-radius );
+	box-shadow: 0 14px 50px rgba( 0, 0, 0, 0.28 );
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* The panel opens above (or below) the launcher and the optional credit. */
+.mcb-pos-bottom-right .mcb-panel,
+.mcb-pos-bottom-left .mcb-panel {
+	bottom: var( --mcb-panel-y );
+}
+
+.mcb-pos-top-right .mcb-panel,
+.mcb-pos-top-left .mcb-panel {
+	top: var( --mcb-panel-y );
+}
+
+.mcb-pos-bottom-right .mcb-panel,
+.mcb-pos-top-right .mcb-panel {
+	right: var( --mcb-panel-x );
+}
+
+.mcb-pos-bottom-left .mcb-panel,
+.mcb-pos-top-left .mcb-panel {
+	left: var( --mcb-panel-x );
+}
+
+/* Header */
+.mcb-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	background: var( --mcb-header-bg );
+	color: var( --mcb-header-text );
+	flex: 0 0 auto;
+}
+
+.mcb-header-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: var( --mcb-header-text );
+}
+
+.mcb-header-titles {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.mcb-header-title {
+	font-weight: 600;
+	font-size: 1em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mcb-header-name {
+	font-size: 0.8em;
+	opacity: 0.85;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#mcb-root .mcb-header-close {
+	--mcb-icon: 24px;
+	display: inline-flex;
+	flex: 0 0 auto;
+	padding: 4px;
+	border-radius: 6px;
+	color: var( --mcb-header-text );
+	line-height: 1;
+}
+
+#mcb-root .mcb-header-close:hover {
+	background: rgba( 255, 255, 255, 0.15 );
+}
+
+#mcb-root .mcb-header-close:focus-visible {
+	outline: 2px solid var( --mcb-header-text );
+	outline-offset: 1px;
+}
+
+/* Conversation */
+.mcb-body {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scroll-behavior: auto; /* The script looks at what is in sight right after moving the conversation. */
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	color: var( --mcb-bot-bubble-txt );
+}
+
+.mcb-body:focus {
+	outline: none;
+}
+
+/* The keyboard scrolls a long message. */
+.mcb-body:focus-visible {
+	outline: 2px solid var( --mcb-opt-bg );
+	outline-offset: -2px;
+}
+
+.mcb-welcome {
+	margin: 0 0 4px;
+	color: var( --mcb-bot-bubble-txt );
+	font-size: inherit;
+	line-height: inherit;
+	opacity: 0.9;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.mcb-msg-row {
+	display: flex;
+}
+
+.mcb-msg-bot {
+	justify-content: flex-start;
+}
+
+.mcb-msg-user {
+	justify-content: flex-end;
+}
+
+.mcb-bubble {
+	max-width: 85%;
+	padding: 9px 12px;
+	border-radius: 14px;
+	word-wrap: break-word;
+	overflow-wrap: anywhere;
+}
+
+.mcb-bubble-bot {
+	background: var( --mcb-bot-bubble-bg );
+	color: var( --mcb-bot-bubble-txt );
+	border-end-start-radius: 4px;
+}
+
+.mcb-bubble-user {
+	background: var( --mcb-opt-bg );
+	color: var( --mcb-opt-txt );
+	border-end-end-radius: 4px;
+}
+
+/* Answer buttons */
+.mcb-options {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 2px;
+}
+
+#mcb-root .mcb-option-btn,
+#mcb-root .mcb-link-btn {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var( --mcb-opt-bg );
+	color: var( --mcb-opt-txt );
+	font-size: 0.95em;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+	transition: background 0.12s ease;
+}
+
+#mcb-root .mcb-link-btn {
+	font-weight: 600;
+}
+
+#mcb-root .mcb-option-btn:hover,
+#mcb-root .mcb-link-btn:hover {
+	background: var( --mcb-opt-hover-bg );
+}
+
+#mcb-root .mcb-option-btn:focus-visible,
+#mcb-root .mcb-link-btn:focus-visible {
+	outline: 3px solid var( --mcb-opt-hover-bg );
+	outline-offset: 2px;
+}
+
+/* Back / restart */
+.mcb-controls {
+	display: flex;
+	gap: 8px;
+	padding: 8px 14px;
+	flex: 0 0 auto;
+	border-top: 1px solid rgba( 0, 0, 0, 0.06 );
+	color: var( --mcb-bot-bubble-txt );
+}
+
+#mcb-root .mcb-control-btn {
+	padding: 6px 12px;
+	border: 1px solid rgba( 0, 0, 0, 0.15 );
+	border-radius: 8px;
+	font-size: 0.85em;
+	line-height: 1.2;
+}
+
+#mcb-root .mcb-control-btn:hover {
+	background: rgba( 0, 0, 0, 0.05 );
+}
+
+#mcb-root .mcb-control-btn:focus-visible {
+	outline: 2px solid var( --mcb-opt-bg );
+	outline-offset: 1px;
+}
+
+/* Text for screen readers only. */
+.mcb-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect( 0, 0, 0, 0 );
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Reduced motion */
+@media ( prefers-reduced-motion: reduce ) {
+	#mcb-root .mcb-launcher,
+	#mcb-root .mcb-option-btn,
+	#mcb-root .mcb-link-btn {
+		transition: none;
+	}
+
+	#mcb-root .mcb-launcher:hover {
+		transform: none;
+	}
+}
+
+/*
+ * Phones (portrait and landscape): the open panel takes the whole height and
+ * covers the launcher; it is closed with the button in its header.
+ */
+@media ( max-width: 480px ), ( max-height: 480px ) {
+	.mcb-root .mcb-panel {
+		position: fixed;
+		top: 10px;
+		bottom: 10px;
+		height: auto;
+		max-width: calc( 100vw - 20px );
+		max-height: calc( var( --mcb-vh ) - 20px );
+	}
+
+	.mcb-pos-bottom-right .mcb-panel,
+	.mcb-pos-top-right .mcb-panel {
+		right: 10px;
+	}
+
+	.mcb-pos-bottom-left .mcb-panel,
+	.mcb-pos-top-left .mcb-panel {
+		left: 10px;
+	}
+
+	.mcb-is-open .mcb-launcher {
+		visibility: hidden;
+	}
+}
+
+@media ( max-width: 480px ) {
+	.mcb-root .mcb-panel {
+		right: 10px;
+		left: 10px;
+		width: auto;
+	}
+}
+
+/* The high contrast modes remove backgrounds and shadows: without a border an answer looks like a message. */
+@media ( forced-colors: active ) {
+	.mcb-root .mcb-panel,
+	#mcb-root .mcb-launcher,
+	#mcb-root .mcb-option-btn,
+	#mcb-root .mcb-link-btn {
+		border: 1px solid;
+	}
+}
+
+/* Do not print the widget. */
+@media print {
+	.mcb-root {
+		display: none !important;
+	}
+}

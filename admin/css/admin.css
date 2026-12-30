@@ -1,0 +1,330 @@
+/**
+ * Myndaris Chatbot - admin.
+ */
+
+.mcb-wrap .mcb-intro {
+	max-width: 760px;
+	color: #50575e;
+}
+
+.mcb-wrap h1 .dashicons {
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+.mcb-tabs {
+	margin-top: 16px;
+}
+
+.mcb-tab-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: 0;
+	padding: 16px 20px;
+	max-width: 900px;
+}
+
+.mcb-tab-panel[hidden] {
+	display: none;
+}
+
+/* Support box (credit link opt-in + rating) */
+.mcb-support-box {
+	margin-top: 20px;
+	padding: 4px 16px 8px;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	border-radius: 4px;
+	background: #f6f7f7;
+	max-width: 760px;
+}
+
+.mcb-support-box h2 {
+	margin: 12px 0 6px;
+	font-size: 1.1em;
+}
+
+.mcb-support-box .dashicons-external {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+	text-decoration: none;
+}
+
+.mcb-flow-area {
+	font-family: Consolas, Monaco, monospace;
+	max-width: 860px;
+}
+
+/* Flow builder: the toolbar (with its messages) stays visible in long flows. */
+.mcb-builder-toolbar {
+	position: sticky;
+	top: var( --wp-admin--admin-bar--height, 32px );
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0;
+	padding: 8px 0;
+	background: #fff;
+	flex-wrap: wrap;
+}
+
+.mcb-builder-status {
+	color: #50575e;
+}
+
+.mcb-builder-status.mcb-status-warning,
+.mcb-builder-status.mcb-status-error {
+	font-weight: 600;
+}
+
+.mcb-builder-empty {
+	color: #50575e;
+	font-style: italic;
+}
+
+.mcb-step-card {
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #8c8f94;
+	border-radius: 6px;
+	padding: 14px;
+	margin-bottom: 16px;
+	background: #fbfbfc;
+}
+
+.mcb-step-card.mcb-step-is-start {
+	border-left-color: #2271b1;
+}
+
+.mcb-step-head {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 10px;
+}
+
+.mcb-step-id-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.mcb-step-id {
+	font-family: Consolas, Monaco, monospace;
+	width: 180px;
+}
+
+.mcb-step-start {
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Some rules below start with .mcb-wrap because WordPress styles buttons and selects with
+   ".wp-core-ui .button" and similar selectors, which weigh more than a single class. */
+.mcb-wrap .mcb-step-del {
+	margin-left: auto;
+}
+
+.mcb-step-msg-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.mcb-step-msg {
+	display: block;
+	width: 100%;
+	margin-top: 4px;
+	font-weight: 400;
+}
+
+.mcb-opts-wrap {
+	border-top: 1px dashed #dcdcde;
+	padding-top: 10px;
+	margin-top: 6px;
+}
+
+.mcb-opts-title {
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.mcb-opt-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 8px;
+	padding-left: 6px;
+	border-left: 3px solid transparent;
+}
+
+/* Option or link that is incomplete or not allowed: it will be discarded when saving. */
+.mcb-opt-incomplete.mcb-opt-row,
+.mcb-opt-incomplete.mcb-link-fields {
+	border-left-color: #dba617;
+}
+
+.mcb-opt-label {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.mcb-wrap .mcb-opt-next {
+	flex: 0 0 200px;
+	max-width: 200px;
+}
+
+.mcb-opt-del {
+	cursor: pointer;
+	font-size: 18px;
+	line-height: 1;
+	background: none;
+	border: 0;
+	padding: 2px 6px;
+}
+
+.mcb-wrap .mcb-add-opt {
+	margin-top: 4px;
+}
+
+.mcb-link-wrap {
+	border-top: 1px dashed #dcdcde;
+	padding-top: 10px;
+	margin-top: 12px;
+}
+
+.mcb-link-toggle {
+	display: inline-flex;
+	align-items: center;
+	font-weight: 600;
+}
+
+.mcb-link-fields {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+	padding-left: 6px;
+	border-left: 3px solid transparent;
+	flex-wrap: wrap;
+}
+
+.mcb-link-fields[hidden] {
+	display: none;
+}
+
+.mcb-link-fields input {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+/* Phones: the text of each option gets its own line (there the WordPress toolbar is not fixed). */
+@media ( max-width: 600px ) {
+	.mcb-builder-toolbar {
+		top: 0;
+	}
+
+	.mcb-opt-row {
+		flex-wrap: wrap;
+	}
+
+	.mcb-opt-label {
+		flex-basis: 100%;
+	}
+
+	.mcb-wrap .mcb-opt-next {
+		flex: 1 1 0;
+		max-width: none;
+	}
+}
+
+/* Code / export-import */
+.mcb-code-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0;
+	flex-wrap: wrap;
+}
+
+.mcb-import-label {
+	position: relative;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.mcb-import-label:focus-within {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
+.mcb-import-input {
+	position: absolute;
+	left: 0;
+	top: 0;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+}
+
+.mcb-json-status {
+	min-height: 1.4em;
+	margin: 6px 0;
+	font-weight: 600;
+}
+
+.mcb-wrap .mcb-status-error {
+	color: #b32d2e;
+}
+
+.mcb-wrap .mcb-status-warning {
+	color: #8a5c00;
+}
+
+.mcb-wrap .mcb-status-ok {
+	color: #00701a;
+}
+
+.mcb-copy-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.mcb-copy-status {
+	font-weight: 600;
+}
+
+.mcb-schema-doc {
+	margin-top: 18px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px 16px;
+	background: #fbfbfc;
+	max-width: 860px;
+}
+
+.mcb-schema-doc summary {
+	cursor: pointer;
+}
+
+.mcb-doc-pre {
+	background: #1e1e1e;
+	color: #e6e6e6;
+	padding: 14px;
+	border-radius: 6px;
+	overflow: auto;
+	max-height: 420px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: pre;
+}
+
+.mcb-doc-pre:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}

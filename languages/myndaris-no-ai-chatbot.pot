@@ -1,0 +1,584 @@
+# Copyright (C) 2026 Myndaris
+# This file is distributed under the same license as the Myndaris No-AI Chatbot plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Myndaris No-AI Chatbot 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/myndaris-no-ai-chatbot\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-28 22:18+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: myndaris-no-ai-chatbot\n"
+
+#: admin/views/settings-page.php:26 includes/class-myndaris-chatbot-admin.php:76
+msgid "Myndaris Chatbot"
+msgstr ""
+
+#: admin/views/settings-page.php:29
+msgid "A 100% option-based chatbot, with no AI. Visitors move forward by clicking the buttons of a tree of steps that you set up."
+msgstr ""
+
+#: admin/views/settings-page.php:33
+msgid "Settings sections"
+msgstr ""
+
+#: admin/views/settings-page.php:54
+msgid "Enable the chatbot"
+msgstr ""
+
+#: admin/views/settings-page.php:58
+msgid "Show the chatbot on the site"
+msgstr ""
+
+#: admin/views/settings-page.php:63
+msgid "Panel title"
+msgstr ""
+
+#: admin/views/settings-page.php:69
+msgid "Assistant name"
+msgstr ""
+
+#: admin/views/settings-page.php:72
+msgid "Shown under the title. Leave it empty to hide it."
+msgstr ""
+
+#: admin/views/settings-page.php:76
+msgid "Welcome message"
+msgstr ""
+
+#: admin/views/settings-page.php:79
+msgid "Shown at the top of the conversation. Leave it empty to hide it."
+msgstr ""
+
+#: admin/views/settings-page.php:83
+msgid "Position"
+msgstr ""
+
+#: admin/views/settings-page.php:93
+msgid "Horizontal offset (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:93
+msgid "Distance between the button and the side of the screen."
+msgstr ""
+
+#: admin/views/settings-page.php:94
+msgid "Vertical offset (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:94
+msgid "Distance between the button and the top or bottom of the screen. At the bottom, if your theme or another plugin already has a bar or a button in that corner, the chat button moves up by itself and sits above it."
+msgstr ""
+
+#: admin/views/settings-page.php:95
+msgid "Launcher size (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:100
+msgid "Support Myndaris"
+msgstr ""
+
+#: admin/views/settings-page.php:104
+msgid "Show a small \"powered by myndaris.com\" credit link"
+msgstr ""
+
+#: admin/views/settings-page.php:107
+msgid "Optional and off by default. If you enable it, a small link to myndaris.com is shown next to the chat launcher. Thank you for supporting this free plugin!"
+msgstr ""
+
+#: admin/views/settings-page.php:110
+msgid "Rate this plugin"
+msgstr ""
+
+#: admin/views/settings-page.php:111 includes/class-myndaris-chatbot-frontend.php:138
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/views/settings-page.php:122
+msgid "Header background"
+msgstr ""
+
+#: admin/views/settings-page.php:123
+msgid "Header text"
+msgstr ""
+
+#: admin/views/settings-page.php:124
+msgid "Panel background"
+msgstr ""
+
+#: admin/views/settings-page.php:125
+msgid "Bot bubble (background)"
+msgstr ""
+
+#: admin/views/settings-page.php:126
+msgid "Bot bubble (text)"
+msgstr ""
+
+#: admin/views/settings-page.php:127
+msgid "Option button (background)"
+msgstr ""
+
+#: admin/views/settings-page.php:128
+msgid "Option button (text)"
+msgstr ""
+
+#: admin/views/settings-page.php:129
+msgid "Option button (hover)"
+msgstr ""
+
+#: admin/views/settings-page.php:130
+msgid "Launcher color"
+msgstr ""
+
+#: admin/views/settings-page.php:131
+msgid "Launcher icon color"
+msgstr ""
+
+#: admin/views/settings-page.php:132
+msgid "Corner radius (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:133
+msgid "Font size (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:134
+msgid "Panel width (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:135
+msgid "Panel height (px)"
+msgstr ""
+
+#: admin/views/settings-page.php:143
+msgid "Build the conversation step by step: what the chatbot says and the buttons your visitors can press. Your site does not change until you press \"Save Changes\"."
+msgstr ""
+
+#: admin/views/settings-page.php:146
+msgid "Options without text or destination step and links without text or with a URL that is not allowed are highlighted, and they are discarded when you save."
+msgstr ""
+
+#: admin/views/settings-page.php:150
+msgid "Add step"
+msgstr ""
+
+#: admin/views/settings-page.php:155
+msgid "The visual builder needs JavaScript. You can still edit the flow in the \"Code\" tab."
+msgstr ""
+
+#: admin/views/settings-page.php:162
+msgid "This text area is the source of truth: its content is sanitized and saved on the server. The visual builder writes here."
+msgstr ""
+
+#: admin/views/settings-page.php:165
+msgid "Flow JSON"
+msgstr ""
+
+#: admin/views/settings-page.php:178
+msgid "Export JSON"
+msgstr ""
+
+#: admin/views/settings-page.php:179
+msgid "Format JSON"
+msgstr ""
+
+#: admin/views/settings-page.php:181
+msgid "Import file"
+msgstr ""
+
+#: admin/views/settings-page.php:187
+msgid "Schema documentation (to paste into an AI)"
+msgstr ""
+
+#: admin/views/settings-page.php:189
+msgid "You can copy the following block and ask a capable AI to create or modify your flow, then import it or paste it above. The plugin validates it and discards anything invalid without breaking."
+msgstr ""
+
+#: admin/views/settings-page.php:191
+msgid "Copy documentation"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:77
+msgid "Chatbot"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:94
+msgid "Settings"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:109
+msgid "Myndaris Chatbot does not collect, store or send any personal data. The conversation runs entirely in the visitor's browser, and the options chosen are not sent to your server or to third parties."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:110
+msgid "Suggested text:"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:111
+msgid "This website offers a chat assistant that helps you find information by choosing options. It works entirely in your browser: the options you choose are not stored or sent to us or to third parties. It only remembers, in your browser's session storage, whether the chat window is open; this value is deleted when you close the browser tab."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:154
+msgid "The JSON is not valid. Fix the code to sync the visual builder."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:155
+msgid "The JSON does not contain any valid step, so it cannot be used as a flow."
+msgstr ""
+
+#. translators: %d: number of flow items that are not valid or exceed the limits.
+#: includes/class-myndaris-chatbot-admin.php:157
+#, php-format
+msgid "Items that will be discarded or shortened because they are not valid or exceed the limits: %d"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:158
+msgid "The flow JSON is not valid, so the flow will not be saved (the previous version will be kept). Do you want to save the other settings anyway?"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:159
+msgid "Delete this step?"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:160
+msgid "Step ID"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:161
+msgid "That ID is already used by another step."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:162
+msgid "Start step"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:163
+msgid "Delete step"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:164
+msgid "Bot message"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:165
+msgid "Options (buttons)"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:166
+msgid "Button text"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:167
+msgid "Destination step"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:168
+msgid "(no destination)"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:169
+msgid "Delete option"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:170
+msgid "Add option"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:171
+msgid "Final link (call to action)"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:172
+msgid "Link text"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:173
+msgid "Link URL"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:174
+msgid "https://, mailto:, tel: or /page/"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:175
+msgid "There are no steps yet. Add the first one."
+msgstr ""
+
+#. translators: %d: number of steps in the flow.
+#: includes/class-myndaris-chatbot-admin.php:177
+#, php-format
+msgid "Steps: %d"
+msgstr ""
+
+#. translators: %d: maximum number of options per step.
+#: includes/class-myndaris-chatbot-admin.php:180
+#, php-format
+msgid "You can add up to %d options per step."
+msgstr ""
+
+#. translators: %d: maximum number of steps.
+#: includes/class-myndaris-chatbot-admin.php:185
+#, php-format
+msgid "You can add up to %d steps."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:188
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:189
+msgid "The text could not be copied automatically. Select it and copy it manually."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:190
+msgid "Flow imported. Review it and save the changes."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:191
+msgid "The file is too large."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:211
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:217
+msgid "Bottom right"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:218
+msgid "Bottom left"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:219
+msgid "Top right"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:220
+msgid "Top left"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:223
+msgid "General"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:224
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:225
+msgid "Flow builder"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:226
+msgid "Code / Export-Import"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:332
+msgid "<ID of the first step>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:334
+msgid "<step ID>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:335
+msgid "<text the bot shows>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:338
+msgid "<button text>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:339
+msgid "<ID of another step>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:343
+msgid "<link text>"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:351
+msgid "FLOW SCHEMA (Myndaris Chatbot)"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:353
+msgid "The flow is a single JSON object with this shape:"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:357
+msgid "RULES AND LIMITS (the plugin applies them when saving: it discards anything that does not comply and shortens the texts that are too long):"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:358
+msgid "- version: integer, always 1."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:359
+msgid "- start: ID of an existing step in \"steps\" (the first message of the conversation)."
+msgstr ""
+
+#. translators: %d: maximum length of a step ID.
+#: includes/class-myndaris-chatbot-admin.php:362
+#, php-format
+msgid "- Step IDs: only letters, numbers, hyphens and underscores [a-zA-Z0-9_-], up to %d characters."
+msgstr ""
+
+#. translators: %d: maximum number of steps.
+#: includes/class-myndaris-chatbot-admin.php:367
+#, php-format
+msgid "- steps: object with up to %d steps."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/class-myndaris-chatbot-admin.php:372
+#, php-format
+msgid "- message: plain text, up to %d characters (line breaks are kept)."
+msgstr ""
+
+#. translators: %d: maximum number of options per step.
+#: includes/class-myndaris-chatbot-admin.php:377
+#, php-format
+msgid "- options: array with up to %d options per step. Each option needs \"label\" and \"next\"."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/class-myndaris-chatbot-admin.php:382
+#, php-format
+msgid "- label: plain text, up to %d characters."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:385
+msgid "- next: ID of an existing step, otherwise the option is discarded. It can point to any step, including previous ones."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:386
+msgid "- link (optional): button shown at the end of the step. It needs \"label\" and \"url\"."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:387
+msgid "- url: http, https, mailto and tel links are allowed, as well as relative URLs such as /contact/. Anything else is discarded."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:388
+msgid "- HTML is not allowed: every text is displayed as plain text."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:389
+msgid "When you write or change a flow, reply only with the complete JSON object, without comments."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-admin.php:391
+msgid "EXAMPLE:"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-frontend.php:136 includes/class-myndaris-chatbot-frontend.php:265
+msgid "Open chat"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-frontend.php:137 includes/class-myndaris-chatbot-frontend.php:242
+msgid "Close chat"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-frontend.php:254
+msgid "Back"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-frontend.php:255
+msgid "Restart"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:245
+msgid "Virtual assistant"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:246
+msgid "Hi, I am your assistant. Choose an option to get started."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:291
+msgid "I want to contact you"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:298
+msgid "Welcome! What can we help you with?"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:301
+msgid "Information about our services"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:305
+msgid "How does this chat work?"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:315
+msgid "We will be glad to tell you about our services. Contact us and we will answer your questions."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:324
+msgid "Just choose one of the options. Use \"Back\" to return to the previous step or \"Restart\" to start again."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:327
+msgid "Back to the main menu"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:333
+msgid "We will be happy to help you. You will find all our contact details on our website."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:336
+msgid "Go to the homepage"
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:422
+msgid "The settings were saved, but one or more colors were not valid codes (a valid one is, for example, #1f2937). Those colors are the default ones again."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:522
+msgid "The flow received is not valid. The previous version was kept."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:532
+msgid "The flow is too large. The previous version was kept."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:537
+msgid "The flow was empty. The previous version was kept."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:543
+msgid "The flow JSON is not valid. The previous version was kept."
+msgstr ""
+
+#: includes/class-myndaris-chatbot-settings.php:550
+msgid "The flow does not contain any valid step. The previous version was kept."
+msgstr ""
+
+#. translators: %d: number of flow items that were discarded or shortened.
+#: includes/class-myndaris-chatbot-settings.php:563
+#, php-format
+msgid "The flow was saved, but %d item was discarded or shortened because it is not valid or exceeds the limits (for example, an option without text or destination step, a link with a URL that is not allowed or a text that is too long)."
+msgid_plural "The flow was saved, but %d items were discarded or shortened because they are not valid or exceed the limits (for example, options without text or destination step, links with a URL that is not allowed or texts that are too long)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Name of the plugin
+msgid "Myndaris No-AI Chatbot"
+msgstr ""
+
+#. Description of the plugin
+msgid "Rule-based chatbot with clickable answer buttons. Build branching flows in a visual builder or as JSON. No AI, no external requests."
+msgstr ""
+
+#. Author of the plugin
+msgid "Myndaris"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://myndaris.com/"
+msgstr ""
